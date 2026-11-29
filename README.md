@@ -61,6 +61,25 @@
 - `Tab` 切换搜索引擎；`Alt+M` 或双击空白处进入极简模式
 - 侧栏顶部是账户入口（登录 / 同步），底部齿轮是设置；「关于」在设置里
 
+### 内置站点（默认分类）
+
+首次打开时的默认布局，定义在 `packages/shared/src/defaults/data.ts`。已在用的浏览器要看到新增站点，需在「设置 → 书签与备份 → 恢复默认设置」重置（会覆盖本机改动）。
+
+| 分类 | 站点 |
+| --- | --- |
+| 主页 | 热搜、天气、书签管理、记事本、待办、日历、背景设置（组件） |
+| 邮箱 | Gmail、Outlook、Proton Mail、[2925邮箱](https://2925.com/login/) |
+| 开发 | GitHub、Gitee、GitLab、[CNB](https://cnb.cool/)、[CloudStudio](https://ide.cloud.tencent.com/) |
+| 云服务 | [CloudFlare](https://dash.cloudflare.com/)、[Render](https://dashboard.render.com/)、[Koyeb](https://app.koyeb.com/)、[Railway](https://railway.com/)、[谷歌云](https://cloud.google.com/)、[阿里云](https://www.aliyun.com/)、[HE](https://tunnelbroker.net/) |
+| 域名 | [DigitalPlat](https://dashboard.digitalplat.org/)、[域名监控](https://discord.de5.net/) |
+| 网盘 | [光鸭云盘](https://www.guangyapan.com/)、[OneDrive](https://onedrive.live.com/)、[GoogleDrive](https://drive.google.com/drive/my-drive) |
+| AI | Hugging Face、魔搭社区、Civitai、[C站](https://civitai.red/)、ChatGPT、Gemini、Grok、Hark |
+| 社区 | X、Reddit、Discord、NodeLoc、[NodeSeek](https://www.nodeseek.com/) |
+| 工具 | [IT-TOOLS](https://cnb.dpdns.org/)、[灵姿图鉴](https://ai-pose-gallery-zh.sincalwow-361.workers.dev/) |
+| 学习 | [MOOC](https://www.icourse163.org/)、[皖教云](https://www.ahedu.cn/#/)、[国家职业教育平台](https://vocational.smartedu.cn/) |
+| 书籍 | Z-Library、WeLib、Anna's Archive、苦瓜书盘 |
+| 娱乐 | 哔哩哔哩、YouTube、Pixiv |
+
 ### 维护者：发布新版本
 
 仓库内置 GitHub Actions（`.github/workflows/release.yml`）。修改 `apps/extension/public/manifest.json` 的 `version` 后推送同名标签，会自动测试、构建扩展并把 zip 发布到 Releases：

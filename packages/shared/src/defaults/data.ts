@@ -126,6 +126,7 @@ export function createDefaultCategories(): Category[] {
   const ai: GridItem[] = [
     site('Hugging Face', 'https://huggingface.co', { bgColor: '#ff9d00' }),
     site('魔搭社区', 'https://www.modelscope.cn', { bgColor: '#624aff' }),
+    site('Civitai', 'https://civitai.com', { bgColor: '#1971c2' }),
     site('C站', 'https://civitai.red/', { bgColor: '#1971c2' }),
     site('ChatGPT', 'https://chatgpt.com', { bgColor: '#10a37f' }),
     site('Gemini', 'https://gemini.google.com', { bgColor: '#4e7cf6' }),
