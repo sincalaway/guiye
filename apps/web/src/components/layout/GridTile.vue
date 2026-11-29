@@ -43,11 +43,12 @@ function onClick(e: MouseEvent) {
   }
 }
 
+// 中键：只在 auxclick 处理一次并阻止浏览器默认打开，避免同一个网站开两个标签
 function onMiddle(e: MouseEvent) {
-  if (e.button === 1 && props.item.type === 'site') {
-    e.preventDefault()
-    open(props.item, 'newTab')
-  }
+  if (e.button !== 1 || props.item.type !== 'site') return
+  e.preventDefault()
+  if (ui.editMode && !props.inFolder) return
+  open(props.item, 'newTab')
 }
 </script>
 
@@ -72,7 +73,7 @@ function onMiddle(e: MouseEvent) {
         :class="size.rows >= 2 ? 'flex-col justify-between' : 'items-center gap-3'"
         draggable="false"
         @click="onClick"
-        @mousedown="onMiddle"
+        @auxclick="onMiddle"
       >
         <div class="shrink-0" :style="{ width: 'calc(var(--icon-size) * 0.8)', height: 'calc(var(--icon-size) * 0.8)' }">
           <SiteIcon :item="item" :size="layout.iconSize * 0.8" />
@@ -92,7 +93,7 @@ function onMiddle(e: MouseEvent) {
         class="flex h-full w-full cursor-pointer flex-col items-center"
         draggable="false"
         @click="onClick"
-        @mousedown="onMiddle"
+        @auxclick="onMiddle"
       >
         <div
           class="transition group-hover:-translate-y-0.5"

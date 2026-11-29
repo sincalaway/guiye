@@ -6,6 +6,8 @@ import { Plus } from 'lucide-vue-next'
 import GridTile from './GridTile.vue'
 import { useAppStore } from '@/stores/app'
 import { useUiStore } from '@/stores/ui'
+import { useIconCandidates } from '@/composables/useSite'
+import { warmIcons } from '@/services/iconCache'
 
 const app = useAppStore()
 const ui = useUiStore()
@@ -29,6 +31,25 @@ const vars = computed(() => {
     maxWidth: `${(icon + (mobile.value ? 16 : 24)) * layout.value.maxCols + gap * (layout.value.maxCols - 1) + 48}px`,
   }
 })
+
+// 空闲时预热所有分类（含 Dock、文件夹内）的首选图标，切换分类时直接从缓存显示
+const candidatesOf = useIconCandidates()
+watch(
+  () => app.settings.faviconProvider,
+  () => {
+    const urls: string[] = []
+    const collect = (items: { type: string; url?: string; icon?: unknown; children?: unknown[] }[]) => {
+      for (const it of items) {
+        if (it.type === 'site') urls.push(candidatesOf(it as never)[0] ?? '')
+        else if (it.type === 'folder' && it.children) collect(it.children as never)
+      }
+    }
+    for (const c of app.categories) collect(c.items as never)
+    collect(app.data.dock as never)
+    warmIcons(urls.filter((u) => !u.startsWith('idb:')))
+  },
+  { immediate: true },
+)
 
 // 翻页动画方向：切到后面的分类向上滑入，切到前面的向下滑入
 const pageTransition = ref('page-up')
