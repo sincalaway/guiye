@@ -262,14 +262,14 @@ pnpm zip:ext         # 产物：apps/extension/guiye-extension-v0.1.0.zip
    - `guiye_snapshots` 表（每用户一行，开启 RLS，只能读写自己的数据）
    - Realtime 发布（其他设备修改后实时推送）
    - `guiye-wallpapers` 公开存储桶（只允许用户上传到自己的目录）
-3. **Project Settings → API**，复制 `Project URL` 与 `anon public` key。
+3. 点项目顶部的 **Connect**（或 **Project Settings → API Keys**），复制 `Project URL`（形如 `https://xxxx.supabase.co`）与 **Publishable key**（`sb_publishable_…`；旧版 `anon` key 以 `eyJ` 开头，也能用）。
 4. 二选一：
    - 构建时内置：写入 `apps/web/.env.local` 的 `VITE_SUPABASE_URL`、`VITE_SUPABASE_ANON_KEY`，再 `pnpm build` / `pnpm build:ext`
    - 运行时填写：归页 → 设置 → 同步 → 自定义同步服务
 5. **Authentication → Providers → Email** 保持开启。想用「邮箱验证码」登录，在 **Authentication → Email Templates → Magic Link** 模板中加入 `{{ .Token }}` 以显示 6 位验证码（扩展环境推荐验证码，不依赖回跳链接）。如果不想要注册邮件确认，可关闭 *Confirm email*。
 6. Web 版部署后，把你的站点地址加到 **Authentication → URL Configuration → Site URL / Redirect URLs**。
 
-> anon key 是公开密钥，配合 RLS 使用是安全的；**切勿**把 `service_role` key 放进前端。
+> Publishable / anon key 是公开密钥，配合 RLS 使用是安全的；**切勿**把 Secret key（`sb_secret_…`）或 `service_role` key 放进前端。
 
 ### QQ 登录（可选）
 

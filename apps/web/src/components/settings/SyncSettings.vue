@@ -56,9 +56,9 @@ function saveConfig() {
     return
   }
   const url = normalizeSupabaseUrl(rawUrl)
-  if (!url) return ui.toast('项目地址无效：请填写 Supabase 后台 Project Settings → API 中的 Project URL，形如 https://xxxx.supabase.co', 'error')
+  if (!url) return ui.toast('项目地址无效：请填写 Supabase 项目 Connect 面板中的 Project URL，形如 https://xxxx.supabase.co', 'error')
   if (key.split('.').length !== 3 && !key.startsWith('sb_publishable_'))
-    return ui.toast('anon key 格式不对：请复制 Project Settings → API 中的 anon public key（以 eyJ 开头）或 publishable key', 'error')
+    return ui.toast('Key 格式不对：请复制 Project Settings → API Keys 中的 Publishable key（sb_publishable_ 开头）或旧版 anon key（eyJ 开头）', 'error')
   cfg.value.url = url
   s.value.supabaseUrl = url
   s.value.supabaseAnonKey = key
@@ -142,7 +142,7 @@ const lastText = computed(() => (sync.lastSyncedAt ? new Date(sync.lastSyncedAt)
       <button class="text-xs text-zinc-500 hover:text-brand-500" @click="showAdvanced = !showAdvanced">{{ showAdvanced ? '收起' : '自定义同步服务（自建 Supabase）' }}</button>
       <div v-if="showAdvanced" class="mt-2 space-y-2">
         <input v-model="cfg.url" class="gy-input" placeholder="https://xxxx.supabase.co" />
-        <input v-model="cfg.key" class="gy-input" placeholder="anon public key" />
+        <input v-model="cfg.key" class="gy-input" placeholder="Publishable key（sb_publishable_…）" />
         <div class="flex items-center gap-2">
           <button class="gy-btn-primary" @click="saveConfig">保存配置</button>
           <span class="text-xs text-zinc-400">首次使用请在 Supabase SQL Editor 中执行项目中的 supabase/schema.sql</span>
