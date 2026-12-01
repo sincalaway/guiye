@@ -269,7 +269,7 @@ pnpm zip:ext         # 产物：apps/extension/guiye-extension-v0.1.0.zip
 5. **Authentication → Providers → Email** 保持开启。想用「邮箱验证码」登录，在 **Authentication → Email Templates → Magic Link** 模板中加入 `{{ .Token }}` 以显示 6 位验证码（扩展环境推荐验证码，不依赖回跳链接）。如果不想要注册邮件确认，可关闭 *Confirm email*。
 6. Web 版部署后，把你的站点地址加到 **Authentication → URL Configuration → Site URL / Redirect URLs**。
 
-7. 防止免费项目被暂停（可选，推荐）：Supabase 免费项目约一周没有数据库访问会被自动暂停。仓库自带 `.github/workflows/supabase-keepalive.yml`，每 3 天查询一次同步表。在你的仓库 **Settings → Secrets and variables → Actions** 添加 `SUPABASE_URL` 与 `SUPABASE_KEY`（第 3 步的地址和 Publishable key）即可生效，可在 **Actions → Supabase keepalive → Run workflow** 手动试跑。注意：仓库 60 天没有提交时，GitHub 会停用定时任务，需在 Actions 页重新启用。
+7. 防止免费项目被暂停（可选，推荐）：Supabase 免费项目约一周没有数据库访问会被自动暂停。仓库自带 `.github/workflows/supabase-keepalive.yml`，每天查询一次同步表。在你的仓库 **Settings → Secrets and variables → Actions** 添加 `SUPABASE_URL` 与 `SUPABASE_KEY`（第 3 步的地址和 Publishable key）即可生效，可在 **Actions → Supabase keepalive → Run workflow** 手动试跑。注意：仓库 60 天没有提交时，GitHub 会停用定时任务，需在 Actions 页重新启用。
 
 > Publishable / anon key 是公开密钥，配合 RLS 使用是安全的；**切勿**把 Secret key（`sb_secret_…`）或 `service_role` key 放进前端。
 
