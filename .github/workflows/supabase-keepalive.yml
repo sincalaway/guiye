@@ -1,0 +1,41 @@
+# 保活：Supabase 免费项目约一周无数据库访问会被自动暂停。
+# 每三天对同步表发一次只读查询（RLS 下匿名查询返回空数组，但会真正访问数据库）。
+# 需要在仓库 Settings → Secrets and variables → Actions 添加：
+#   SUPABASE_URL  项目地址（以 .supabase.co 结尾）
+#   SUPABASE_KEY  Publishable key（sb_publishable_…）或旧版 anon key
+# 未配置时自动跳过，不会报错。
+name: Supabase keepalive
+
+on:
+  schedule:
+    - cron: '17 1 */3 * *' # 每 3 天一次，北京时间 09:17
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ping Supabase
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_KEY" ]; then
+            echo "::notice::未配置 SUPABASE_URL / SUPABASE_KEY，跳过保活"
+            exit 0
+          fi
+          url="${SUPABASE_URL%/}/rest/v1/guiye_snapshots?select=updated_at&limit=1"
+          for i in 1 2 3; do
+            code=$(curl -s -o /tmp/body -w '%{http_code}' --max-time 30 \
+              -H "apikey: $SUPABASE_KEY" "$url" || echo 000)
+            echo "第 $i 次：HTTP $code"
+            if [ "$code" = "200" ]; then echo "保活成功"; exit 0; fi
+            sleep 20
+          done
+          echo "::error::保活失败（HTTP $code）。项目可能已被暂停，请到 Supabase 后台点 Restore；或检查 Secrets 是否正确"
+          head -c 300 /tmp/body; echo
+          exit 1
