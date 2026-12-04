@@ -27,7 +27,7 @@ const logoLightUrl = `${import.meta.env.BASE_URL}logo-light.png`
       <img :src="logoUrl" alt="归页" class="h-12 w-12 dark:hidden" /><img :src="logoLightUrl" alt="归页" class="hidden h-12 w-12 dark:block" />
       <div>
         <div class="text-[15px] font-semibold">归页</div>
-        <div class="text-xs text-zinc-500">v0.1.8 · {{ IS_EXTENSION ? '浏览器扩展版' : 'Web 版' }} · MIT 开源</div>
+        <div class="text-xs text-zinc-500">v0.1.9 · {{ IS_EXTENSION ? '浏览器扩展版' : 'Web 版' }} · MIT 开源</div>
       </div>
     </div>
     <SetRow label="开源仓库" chevron @click="open(REPO)"><span class="text-xs text-[#1677ff]">github.com/sincalaway/guiye</span></SetRow>

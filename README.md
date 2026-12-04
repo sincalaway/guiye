@@ -266,13 +266,30 @@ pnpm zip:ext         # 产物：apps/extension/guiye-extension-v0.1.0.zip
 4. 二选一：
    - 构建时内置：写入 `apps/web/.env.local` 的 `VITE_SUPABASE_URL`、`VITE_SUPABASE_ANON_KEY`，再 `pnpm build` / `pnpm build:ext`
    - 运行时填写：归页 → 设置 → 同步 → 自定义同步服务
-   - 用 GitHub Actions 部署（本仓库的 Pages 预览与 Release 扩展包）：在仓库 Secrets 添加 `SUPABASE_URL`、`SUPABASE_KEY`，构建时会自动内置，所有设备打开即可直接登录，无需再填
+   - **Fork 后用 GitHub Actions 部署（推荐，只配置一次）**：见下方「Fork 一次配置，所有设备直接登录」
 5. **Authentication → Providers → Email** 保持开启。想用「邮箱验证码」登录，在 **Authentication → Email Templates → Magic Link** 模板中加入 `{{ .Token }}` 以显示 6 位验证码（扩展环境推荐验证码，不依赖回跳链接）。如果不想要注册邮件确认，可关闭 *Confirm email*。
 6. Web 版部署后，把你的站点地址加到 **Authentication → URL Configuration → Site URL / Redirect URLs**。
 
 7. 防止免费项目被暂停（可选，推荐）：Supabase 免费项目约一周没有数据库访问会被自动暂停。仓库自带 `.github/workflows/supabase-keepalive.yml`，每天查询一次同步表。在你的仓库 **Settings → Secrets and variables → Actions** 添加 `SUPABASE_URL` 与 `SUPABASE_KEY`（第 3 步的地址和 Publishable key）即可生效，可在 **Actions → Supabase keepalive → Run workflow** 手动试跑。注意：仓库 60 天没有提交时，GitHub 会停用定时任务，需在 Actions 页重新启用。
 
 > Publishable / anon key 是公开密钥，配合 RLS 使用是安全的；**切勿**把 Secret key（`sb_secret_…`）或 `service_role` key 放进前端。
+
+### Fork 一次配置，所有设备直接登录
+
+不想在每台电脑、每个浏览器都手填同步地址，可以把配置交给 GitHub Actions，构建时自动内置：
+
+1. **Fork** 本仓库到你的账号。
+2. 按上面第 1–3 步建好自己的 Supabase 项目，并执行 `supabase/schema.sql`。
+3. 打开你 Fork 后的仓库 → **Settings → Secrets and variables → Actions → New repository secret**，添加两项：
+   - `SUPABASE_URL`：Project URL（以 `.supabase.co` 结尾）
+   - `SUPABASE_KEY`：Publishable key（`sb_publishable_…`，或旧版 anon key）
+4. **Actions** 页点 *I understand my workflows, go ahead and enable them*，启用工作流（Fork 默认关闭）。
+5. 在 Actions 里手动运行一次 *Preview (GitHub Pages)*（之后每次推送 main 自动运行），生成 `gh-pages` 分支；再到 **Settings → Pages**，Source 选 *Deploy from a branch*，分支选 `gh-pages` / `/ (root)`。
+6. 想要扩展包：推送一个 `v*` 标签（如 `v0.1.9`），*Release extension* 工作流会把内置了同步配置的 zip 发布到 Releases。
+
+完成后，你的网页版（`<你的用户名>.github.io/<仓库名>/`）和 Release 里的扩展打开就能直接用邮箱注册、登录，换设备也一样。同一组 Secrets 也供第 7 步的保活任务使用。改了 Secrets 后，需要重新运行 Preview 或重新发版才会生效。
+
+> 站点是公开的，别人打开你的网址也能在你的 Supabase 注册（数据通过 RLS 彼此隔离，但会占用你的免费额度）。自己注册好之后，可在 Supabase **Authentication → Sign In / Providers** 关闭 *Allow new users to sign up*。
 
 ### QQ 登录（可选）
 
