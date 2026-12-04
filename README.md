@@ -82,7 +82,7 @@
 
 ### 维护者：发布新版本
 
-仓库内置 GitHub Actions（`.github/workflows/release.yml`）。修改 `apps/extension/public/manifest.json` 的 `version` 后推送同名标签，会自动测试、构建扩展并把 zip 发布到 Releases：
+仓库内置 GitHub Actions（`.github/workflows/release.yml`）。修改 `apps/extension/public/manifest.json` 的 `version` 后推送同名标签，会自动测试、构建扩展并把 zip 发布到 Releases（也可在 **Actions → Release extension → Run workflow** 网页上手动发布，见「Fork 一次配置」第 6 步）：
 
 ```bash
 git tag v0.1.1 && git push origin v0.1.1
@@ -285,7 +285,11 @@ pnpm zip:ext         # 产物：apps/extension/guiye-extension-v0.1.0.zip
    - `SUPABASE_KEY`：Publishable key（`sb_publishable_…`，或旧版 anon key）
 4. **Actions** 页点 *I understand my workflows, go ahead and enable them*，启用工作流（Fork 默认关闭）。
 5. 在 Actions 里手动运行一次 *Preview (GitHub Pages)*（之后每次推送 main 自动运行），生成 `gh-pages` 分支；再到 **Settings → Pages**，Source 选 *Deploy from a branch*，分支选 `gh-pages` / `/ (root)`。
-6. 想要扩展包：推送一个 `v*` 标签（如 `v0.1.9`），*Release extension* 工作流会把内置了同步配置的 zip 发布到 Releases。
+6. 制作你自己的扩展包（Releases），二选一：
+   - **网页上一键发布（推荐）**：你的仓库 → **Actions → Release extension → Run workflow**，标签留空即用 `manifest.json` 的版本号（如 `v0.1.9`），也可以自填（如 `v0.1.9-my`）→ 点绿色 **Run workflow**。约 2 分钟后，在仓库首页右侧 **Releases** 里下载 `guiye-extension-v*.zip`。
+   - **本地推标签**：`git tag v0.1.9-my && git push origin v0.1.9-my`。
+
+   Fork 会带上原仓库的标签，但不会带 Releases；用已存在的标签名发布时，zip 仍按你当前 main 的代码和你的 Secrets 构建。改了 Secrets 或代码后，重新发布一次即可。装扩展：解压 zip → 浏览器打开 `chrome://extensions`（Edge 为 `edge://extensions`）→ 开启开发者模式 → 加载已解压的扩展程序。
 
 完成后，你的网页版（`<你的用户名>.github.io/<仓库名>/`）和 Release 里的扩展打开就能直接用邮箱注册、登录，换设备也一样。同一组 Secrets 也供第 7 步的保活任务使用。改了 Secrets 后，需要重新运行 Preview 或重新发版才会生效。
 

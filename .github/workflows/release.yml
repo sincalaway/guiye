@@ -1,10 +1,19 @@
 name: Release extension
 
-# 推送 v* 标签（如 v0.1.0）时：构建并测试，打包扩展 zip，发布到 GitHub Releases
+# 两种触发方式，都会测试、构建扩展 zip 并发布到本仓库的 GitHub Releases：
+# 1. 推送 v* 标签（如 v0.1.0）
+# 2. 网页上手动运行：Actions → Release extension → Run workflow（适合 Fork 用户，不用本地 git）
+#    标签留空时用 manifest.json 的版本号（如 v0.1.9）；也可以自填，如 v0.1.9-my
+# 仓库 Secrets 里有 SUPABASE_URL / SUPABASE_KEY 时，同步配置会内置进扩展。
 on:
   push:
     tags: ['v*']
   workflow_dispatch:
+    inputs:
+      tag:
+        description: '发布标签（留空 = v + manifest 版本号）'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -26,8 +35,23 @@ jobs:
           VITE_SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_KEY }}
       - run: pnpm zip:ext
+      - name: Resolve tag
+        id: tag
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+            tag="${GITHUB_REF_NAME}"
+          elif [ -n "$INPUT_TAG" ]; then
+            tag="$INPUT_TAG"
+          else
+            tag="v$(node -p "require('./apps/extension/public/manifest.json').version")"
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "发布标签：$tag"
       - uses: softprops/action-gh-release@v2
-        if: startsWith(github.ref, 'refs/tags/')
         with:
+          tag_name: ${{ steps.tag.outputs.tag }}
+          target_commitish: ${{ github.sha }}
           files: apps/extension/guiye-extension-*.zip
           generate_release_notes: true
