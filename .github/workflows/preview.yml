@@ -23,6 +23,9 @@ jobs:
       - run: pnpm --filter ./apps/web exec vite build
         env:
           GUIYE_BASE: ./
+          # 内置同步服务（仓库 Secrets，未配置则为空，用户可在设置里自填）
+          VITE_SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_KEY }}
       - run: touch apps/web/dist/.nojekyll
       - uses: peaceiris/actions-gh-pages@v4
         with:

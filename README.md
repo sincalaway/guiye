@@ -266,6 +266,7 @@ pnpm zip:ext         # 产物：apps/extension/guiye-extension-v0.1.0.zip
 4. 二选一：
    - 构建时内置：写入 `apps/web/.env.local` 的 `VITE_SUPABASE_URL`、`VITE_SUPABASE_ANON_KEY`，再 `pnpm build` / `pnpm build:ext`
    - 运行时填写：归页 → 设置 → 同步 → 自定义同步服务
+   - 用 GitHub Actions 部署（本仓库的 Pages 预览与 Release 扩展包）：在仓库 Secrets 添加 `SUPABASE_URL`、`SUPABASE_KEY`，构建时会自动内置，所有设备打开即可直接登录，无需再填
 5. **Authentication → Providers → Email** 保持开启。想用「邮箱验证码」登录，在 **Authentication → Email Templates → Magic Link** 模板中加入 `{{ .Token }}` 以显示 6 位验证码（扩展环境推荐验证码，不依赖回跳链接）。如果不想要注册邮件确认，可关闭 *Confirm email*。
 6. Web 版部署后，把你的站点地址加到 **Authentication → URL Configuration → Site URL / Redirect URLs**。
 
